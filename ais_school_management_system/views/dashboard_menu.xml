@@ -1,0 +1,12 @@
+<odoo>
+    <record id="action_school_js_dashboard" model="ir.actions.client">
+        <field name="name">School Dashboard</field>
+        <field name="tag">school_dashboard_action</field>
+    </record>
+
+    <menuitem id="menu_school_js_dashboard"
+              name="Dashboard"
+              parent="menu_school_root"
+              action="action_school_js_dashboard"
+              sequence="1"/>
+</odoo>

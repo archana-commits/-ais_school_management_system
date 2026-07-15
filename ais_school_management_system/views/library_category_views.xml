@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- =========================
+         Category Tree View
+    ========================== -->
+    <record id="view_school_library_category_tree" model="ir.ui.view">
+        <field name="name">school.library.category.tree</field>
+        <field name="model">school.library.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- =========================
+         Category Form View
+    ========================== -->
+    <record id="view_school_library_category_form" model="ir.ui.view">
+        <field name="name">school.library.category.form</field>
+        <field name="model">school.library.category</field>
+        <field name="arch" type="xml">
+            <form string="Library Category">
+                <sheet>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="active"/>
+                        </group>
+
+                        <group>
+                            <field name="description"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+
+                        <page string="Books">
+                            <field name="book_ids">
+                                <list>
+                                    <field name="book_code"/>
+                                    <field name="name"/>
+                                    <field name="author"/>
+                                    <field name="available_copies"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- =========================
+         Category Search View
+    ========================== -->
+    <record id="view_school_library_category_search" model="ir.ui.view">
+        <field name="name">school.library.category.search</field>
+        <field name="model">school.library.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- =========================
+         Category Action
+    ========================== -->
+    <record id="action_school_library_category" model="ir.actions.act_window">
+        <field name="name">Book Categories</field>
+        <field name="res_model">school.library.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

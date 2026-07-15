@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+
+    <record id="view_school_academic_year_list" model="ir.ui.view">
+        <field name="name">school.academic.year.list</field>
+        <field name="model">school.academic.year</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="start_date"/>
+                <field name="end_date"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_academic_year_form" model="ir.ui.view">
+        <field name="name">school.academic.year.form</field>
+        <field name="model">school.academic.year</field>
+        <field name="arch" type="xml">
+            <form string="Academic Year">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================= Course / Class ================= -->
+
+    <record id="action_school_course" model="ir.actions.act_window">
+        <field name="name">Courses / Classes</field>
+        <field name="res_model">school.course</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_school_course_list" model="ir.ui.view">
+        <field name="name">school.course.list</field>
+        <field name="model">school.course</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="academic_year_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_course_form" model="ir.ui.view">
+        <field name="name">school.course.form</field>
+        <field name="model">school.course</field>
+        <field name="arch" type="xml">
+            <form string="Course / Class">
+                <sheet>
+
+                    <!-- Title -->
+                    <div class="oe_title">
+                        <span class="o_form_label">Course / Class</span>
+                        <h1>
+                            <field name="name" placeholder="Example: Class 10 A"/>
+                        </h1>
+                    </div>
+
+                    <!-- Main Information -->
+                    <group>
+                        <group string="Academic Information">
+                            <field name="academic_year_id"/>
+                            <field name="class_teacher_id"
+                                   options="{'no_create_edit': False}"/>
+                        </group>
+
+                        <group string="Class Strength">
+                            <field name="total_seats"/>
+                            <field name="total_students" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Students">
+                            <field name="student_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="roll_no"/>
+                                    <field name="phone"/>
+                                    <field name="email"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Subjects">
+                            <field name="subject_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Inventory Items">
+                            <field name="inventory_issue_ids" readonly="1">
+                                <list>
+                                    <field name="item_id"/>
+                                    <field name="quantity"/>
+                                    <field name="issue_date"/>
+                                    <field name="purpose"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+
+
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================= Subject ================= -->
+
+
+    <record id="view_school_subject_list" model="ir.ui.view">
+        <field name="name">school.subject.list</field>
+        <field name="model">school.subject</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="course_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_subject_form" model="ir.ui.view">
+        <field name="name">school.subject.form</field>
+        <field name="model">school.subject</field>
+        <field name="arch" type="xml">
+            <form string="Subject">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="course_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_subject" model="ir.actions.act_window">
+        <field name="name">Subjects</field>
+        <field name="res_model">school.subject</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ================= Batch / Division ================= -->
+
+    <record id="view_school_batch_list" model="ir.ui.view">
+        <field name="name">school.batch.list</field>
+        <field name="model">school.batch</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="course_id"/>
+                <field name="academic_year_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_batch_form" model="ir.ui.view">
+        <field name="name">school.batch.form</field>
+        <field name="model">school.batch</field>
+        <field name="arch" type="xml">
+            <form string="Batch / Division">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="course_id"/>
+                        <field name="academic_year_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_batch" model="ir.actions.act_window">
+        <field name="name">Batches / Divisions</field>
+        <field name="res_model">school.batch</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- ================= Lesson Plan ================= -->
+
+    <record id="action_school_lesson_plan" model="ir.actions.act_window">
+        <field name="name">Lesson Plans</field>
+        <field name="res_model">school.lesson.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_school_lesson_plan_list" model="ir.ui.view">
+        <field name="name">school.lesson.plan.list</field>
+        <field name="model">school.lesson.plan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="lesson_date"/>
+                <field name="name"/>
+                <field name="course_id"/>
+                <field name="batch_id"/>
+                <field name="subject_id"/>
+                <field name="topic"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_lesson_plan_form" model="ir.ui.view">
+        <field name="name">school.lesson.plan.form</field>
+        <field name="model">school.lesson.plan</field>
+        <field name="arch" type="xml">
+            <form string="Lesson Plan">
+                <sheet>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Example: Chapter 1 - Introduction"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Academic Details">
+                            <field name="academic_year_id"/>
+                            <field name="course_id"/>
+                            <field name="batch_id"/>
+                            <field name="subject_id"/>
+                        </group>
+
+                        <group string="Lesson Details">
+                            <field name="lesson_date"/>
+                            <field name="topic"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Lesson Description">
+                            <field name="description"
+                                   placeholder="Enter lesson plan details..."
+                                   nolabel="1"/>
+                        </page>
+                    </notebook>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- ================= Academic Year ================= -->
+
+    <record id="action_school_academic_year" model="ir.actions.act_window">
+        <field name="name">Academic Years</field>
+        <field name="res_model">school.academic.year</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+</odoo>

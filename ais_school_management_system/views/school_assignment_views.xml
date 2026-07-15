@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Assignment List -->
+    <record id="view_school_assignment_tree" model="ir.ui.view">
+        <field name="name">school.assignment.tree</field>
+        <field name="model">school.assignment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="teacher_id"/>
+                <field name="course_id"/>
+                <field name="batch_id"/>
+                <field name="subject_id"/>
+                <field name="assign_date"/>
+                <field name="due_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Assignment Form -->
+    <record id="view_school_assignment_form" model="ir.ui.view">
+        <field name="name">school.assignment.form</field>
+        <field name="model">school.assignment</field>
+        <field name="arch" type="xml">
+            <form string="Assignment">
+                <header>
+                    <button name="action_assign"
+                            string="Assign"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_close"
+                            string="Close"
+                            type="object"
+                            invisible="state != 'assigned'"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,assigned,closed"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_submissions"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-upload">
+                            <field name="submission_count"
+                                   widget="statinfo"
+                                   string="Submissions"/>
+                        </button>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="teacher_id"/>
+                            <field name="subject_id"/>
+                            <field name="course_id"/>
+                            <field name="batch_id"/>
+                        </group>
+                        <group>
+                            <field name="assign_date"/>
+                            <field name="due_date"/>
+                            <field name="total_mark"/>
+                            <field name="attachment" filename="attachment_filename"/>
+                            <field name="attachment_filename" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+
+                        <page string="Submissions">
+                            <field name="submission_ids" readonly="1">
+                                <list>
+                                    <field name="student_id"/>
+                                    <field name="submitted_date"/>
+                                    <field name="marks"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Description">
+                            <field name="description"/>
+                        </page>
+
+                    </notebook>
+                </sheet>
+
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Assignment Search -->
+    <record id="view_school_assignment_search" model="ir.ui.view">
+        <field name="name">school.assignment.search</field>
+        <field name="model">school.assignment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="teacher_id"/>
+                <field name="course_id"/>
+                <field name="subject_id"/>
+                <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
+                <filter name="assigned" string="Assigned" domain="[('state','=','assigned')]"/>
+                <filter name="closed" string="Closed" domain="[('state','=','closed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Assignment Action -->
+    <record id="action_school_assignment" model="ir.actions.act_window">
+        <field name="name">Assignments</field>
+        <field name="res_model">school.assignment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_school_assignment_search"/>
+    </record>
+
+
+    <!-- Submission List -->
+    <record id="view_school_assignment_submission_tree" model="ir.ui.view">
+        <field name="name">school.assignment.submission.tree</field>
+        <field name="model">school.assignment.submission</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="assignment_id"/>
+                <field name="student_id"/>
+                <field name="submitted_date"/>
+                <field name="marks"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Submission Form -->
+    <record id="view_school_assignment_submission_form" model="ir.ui.view">
+        <field name="name">school.assignment.submission.form</field>
+        <field name="model">school.assignment.submission</field>
+        <field name="arch" type="xml">
+            <form string="Assignment Submission">
+                <header>
+                    <button name="action_submit"
+                            string="Submit"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state not in ('pending', 'late')"/>
+
+                    <button name="action_evaluate"
+                            string="Evaluate"
+                            type="object"
+                            class="btn-success"
+                            invisible="state not in ('submitted', 'late')"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pending,submitted,late,evaluated"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="assignment_id"/>
+                            <field name="student_id"/>
+                            <field name="submitted_date" readonly="1"/>
+                            <field name="is_late" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="submission_file" filename="submission_filename"/>
+                            <field name="submission_filename" invisible="1"/>
+                            <field name="marks"/>
+                        </group>
+                    </group>
+
+                    <group string="Feedback">
+                        <field name="feedback"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Submission Action -->
+    <record id="action_school_assignment_submission" model="ir.actions.act_window">
+        <field name="name">Assignment Submissions</field>
+        <field name="res_model">school.assignment.submission</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+</odoo>

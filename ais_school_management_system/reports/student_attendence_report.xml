@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+    <record id="action_report_student_attendance" model="ir.actions.report">
+        <field name="name">Student Attendance Report</field>
+        <field name="model">school.student.attendance</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ais_school_management_system.report_student_attendance_template</field>
+        <field name="report_file">ais_school_management_system.report_student_attendance_template</field>
+        <field name="binding_model_id" ref="model_school_student_attendance"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Attendance Report - %s' % (object.date)</field>
+    </record>
+
+    <template id="report_student_attendance_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="att">
+                <t t-call="web.external_layout">
+                    <div class="page">
+
+                        <h2 class="text-center">Student Attendance Report</h2>
+
+                        <p>
+                            <strong>Date:</strong>
+                            <span t-field="att.date"/>
+                        </p>
+                        <p>
+                            <strong>Class:</strong>
+                            <span t-field="att.course_id.name"/>
+                        </p>
+                        <p>
+                            <strong>Batch:</strong>
+                            <span t-field="att.batch_id.name"/>
+                        </p>
+                        <p>
+                            <strong>Attendance Type:</strong>
+                            <span t-field="att.attendance_type"/>
+                        </p>
+                        <p>
+                            <strong>Subject:</strong>
+                            <span t-field="att.subject_id.name"/>
+                        </p>
+                        <p>
+                            <strong>Faculty:</strong>
+                            <span t-field="att.faculty_id.employee_id.name"/>
+                        </p>
+
+                        <br/>
+
+                        <table class="table table-bordered">
+                            <tr>
+                                <th>Total Students</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span t-field="att.total_students"/>
+                                </td>
+                                <td>
+                                    <span t-field="att.present_students"/>
+                                </td>
+                                <td>
+                                    <span t-field="att.absent_students"/>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <br/>
+
+                        <h4>Attendance Details</h4>
+
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Staff</th>
+                                    <th>Staff Type</th>
+                                    <th>Present Days</th>
+                                    <th>Absent Days</th>
+                                    <th>Total Marked Days</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="summary" t-as="s">
+                                    <td>
+                                        <t t-esc="s['staff'].employee_id.name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="s['staff_type']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="s['present']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="s['absent']"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="s['total_marked']"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

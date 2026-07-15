@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Root -->
+    <menuitem id="menu_school_root"
+              name="School Management"
+              sequence="10"/>
+
+    <!-- Students -->
+    <menuitem id="menu_school_student"
+              name="Students"
+              parent="menu_school_root"
+              sequence="10"
+              groups="ais_school_management_system.group_school_user"/>
+
+    <menuitem id="menu_school_student_action"
+              name="Student Registration"
+              parent="menu_school_student"
+              action="action_school_student"
+              sequence="10"/>
+
+    <menuitem id="menu_school_admission"
+              name="Admissions"
+              parent="menu_school_student"
+              action="action_school_admission"
+              sequence="20"/>
+
+    <!-- Faculty -->
+    <menuitem id="menu_school_faculty_root"
+              name="Staff"
+              parent="menu_school_root"
+              sequence="20"/>
+
+    <menuitem id="menu_school_teachers_action"
+              name="Staff"
+              parent="menu_school_faculty_root"
+              action="action_school_teacher"
+              sequence="10"/>
+
+    <menuitem id="menu_parent_teacher_communication"
+              name="Parent Teacher Communication"
+              parent="menu_school_faculty_root"
+              action="action_parent_teacher_communication"
+              sequence="80"/>
+
+
+    <!-- Academics -->
+    <menuitem id="menu_school_academic_root"
+              name="Academics"
+              parent="menu_school_root"
+              sequence="30"/>
+
+    <menuitem id="menu_school_lesson_plan"
+              name="Lesson Plans"
+              parent="menu_school_academic_root"
+              action="action_school_lesson_plan"
+              sequence="7"/>
+
+    <menuitem id="menu_school_assignment"
+              name="Assignments"
+              parent="menu_school_academic_root"
+              action="action_school_assignment"
+              sequence="10"/>
+
+    <menuitem id="menu_school_assignment_submission"
+              name="Submissions"
+              parent="menu_school_academic_root"
+              action="action_school_assignment_submission"
+              sequence="20"/>
+
+    <menuitem id="menu_school_timetable"
+              name="Timetable"
+              parent="menu_school_academic_root"
+              action="action_school_timetable"
+              sequence="30"/>
+
+    <menuitem id="menu_school_homework"
+              name="Homework"
+              parent="menu_school_academic_root"
+              action="action_school_homework"
+              sequence="20"/>
+
+    <!-- Announcement Menu -->
+    <menuitem id="menu_school_announcement"
+              name="Announcements"
+              parent="menu_school_academic_root"
+              action="action_school_announcement"
+              sequence="30"/>
+
+    <!-- Attendance -->
+    <menuitem id="menu_school_attendance_root"
+              name="Attendance"
+              parent="menu_school_root"
+              sequence="40"/>
+
+    <menuitem id="menu_school_daily_attendance"
+              name="Student Attendance"
+              parent="menu_school_attendance_root"
+              action="action_school_student_attendance"
+              sequence="10"/>
+
+    <menuitem id="menu_school_teacher_attendance"
+              name="Staff Attendance"
+              parent="menu_school_attendance_root"
+              action="action_school_teacher_attendance"
+              sequence="20"/>
+
+    <menuitem id="menu_attendance_monthly_report"
+              name="Monthly Attendance Report"
+              parent="menu_school_attendance_root"
+              action="action_attendance_monthly_report_wizard"
+              sequence="30"/>
+
+    <menuitem id="menu_staff_attendance_report"
+              name="Monthly Staff Attendance Report"
+              parent="menu_school_attendance_root"
+              action="action_staff_attendance_report_wizard"
+              sequence="50"/>
+
+
+    <menuitem id="menu_school_leave_request"
+              name="Leave Requests"
+              parent="menu_school_attendance_root"
+              action="action_school_leave_request"
+              sequence="30"/>
+
+    <!-- Examination -->
+    <menuitem id="menu_school_exam_root"
+              name="Examination"
+              parent="menu_school_root"
+              sequence="50"/>
+
+    <!-- Fees -->
+    <menuitem id="menu_school_fee_root"
+              name="Fees"
+              parent="menu_school_root"
+              sequence="60"/>
+
+    <!-- Services -->
+    <menuitem id="menu_school_services_root"
+              name="Services"
+              parent="menu_school_root"
+              sequence="70"/>
+
+    <menuitem id="menu_school_transport_root"
+              name="Transport"
+              parent="menu_school_services_root"
+              sequence="10"/>
+
+    <menuitem id="menu_school_library_root"
+              name="Library"
+              parent="menu_school_services_root"
+              sequence="20"/>
+
+    <menuitem id="menu_school_hostel_root"
+              name="Hostel"
+              parent="menu_school_services_root"
+              sequence="30"/>
+
+    <!-- Transport Submenus -->
+    <menuitem id="menu_school_transport_route"
+              name="Bus Routes"
+              parent="menu_school_transport_root"
+              action="action_school_transport_route"
+              sequence="10"/>
+
+    <menuitem id="menu_school_transport_stop"
+              name="Bus Stops"
+              parent="menu_school_transport_root"
+              action="action_school_transport_stop"
+              sequence="20"/>
+
+    <menuitem id="menu_school_transport_bus"
+              name="Buses"
+              parent="menu_school_transport_root"
+              action="action_school_transport_bus"
+              sequence="30"/>
+
+
+    <!-- Library Submenus -->
+    <menuitem id="menu_school_library_books"
+              name="Books"
+              parent="menu_school_library_root"
+              action="action_school_library_book"
+              sequence="10"/>
+
+    <menuitem id="menu_school_library_categories"
+              name="Categories"
+              parent="menu_school_library_root"
+              action="action_school_library_category"
+              sequence="20"/>
+
+    <!-- Hostel Submenus -->
+    <menuitem id="menu_school_hostel"
+              name="Hostels"
+              parent="menu_school_hostel_root"
+              action="action_school_hostel"
+              sequence="10"/>
+
+    <menuitem id="menu_school_hostel_room"
+              name="Rooms"
+              parent="menu_school_hostel_root"
+              action="action_school_hostel_room"
+              sequence="20"/>
+
+    <menuitem id="menu_school_hostel_allocation"
+              name="Room Allocations"
+              parent="menu_school_hostel_root"
+              action="action_school_hostel_allocation"
+              sequence="30"/>
+
+    <menuitem id="menu_school_hostel_visitor"
+              name="Visitors"
+              parent="menu_school_hostel_root"
+              action="action_school_hostel_visitor"
+              sequence="40"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_school_config_root"
+              name="Configuration"
+              parent="menu_school_root"
+              sequence="100"
+              groups="ais_school_management_system.group_school_admin"/>
+
+    <menuitem id="menu_school_academic_year"
+              name="Academic Years"
+              parent="menu_school_config_root"
+              action="action_school_academic_year"
+              sequence="10"/>
+
+    <menuitem id="menu_school_course"
+              name="Classes"
+              parent="menu_school_config_root"
+              action="action_school_course"
+              sequence="20"/>
+
+    <menuitem id="menu_school_subject"
+              name="Subjects"
+              parent="menu_school_config_root"
+              action="action_school_subject"
+              sequence="30"/>
+
+    <menuitem id="menu_school_batch"
+              name="Batches / Divisions"
+              parent="menu_school_config_root"
+              action="action_school_batch"
+              sequence="40"/>
+
+    <menuitem id="menu_school_fee_structure"
+              name="Fee Structure"
+              parent="menu_school_config_root"
+              action="action_school_fee_structure"
+              sequence="50"/>
+
+    <menuitem id="menu_school_exam_root"
+              name="Examination"
+              parent="menu_school_root"
+              sequence="40"/>
+
+    <menuitem id="menu_school_exam_schedule"
+              name="Exam Scheduling"
+              parent="menu_school_exam_root"
+              action="action_school_exam_schedule"
+              sequence="1"/>
+
+    <!-- Menu -->
+    <menuitem id="menu_school_exam_result"
+              name="Exam Results"
+              parent="menu_school_exam_root"
+              action="action_school_exam_result"
+              sequence="20"/>
+
+    <menuitem id="menu_student_report_card"
+              name="Print Report Card"
+              parent="menu_school_exam_root"
+              action="action_student_report_card_wizard"
+              sequence="30"/>
+
+    <menuitem
+            id="menu_school_grade_system"
+            name="Grading Systems"
+            parent="menu_school_exam_root"
+            action="action_school_grade_system"
+            sequence="30"/>
+
+    <menuitem id="menu_school_library_issue"
+              name="Book Issues"
+              parent="menu_school_library_root"
+              action="action_school_library_issue"
+              sequence="30"/>
+
+
+    <menuitem id="menu_school_finance_root"
+              name="Accounting &amp; Finance"
+              parent="menu_school_root"
+              sequence="80"
+              groups="ais_school_management_system.group_school_admin"/>
+
+    <menuitem id="menu_school_fee"
+              name="Fees"
+              parent="menu_school_finance_root"
+              action="action_school_fee"
+              sequence="0"/>
+
+    <menuitem id="menu_school_expense"
+              name="Expenses"
+              parent="menu_school_finance_root"
+              action="action_school_expense"
+              sequence="1"/>
+
+    <menuitem id="menu_school_budget"
+              name="Budgeting"
+              parent="menu_school_finance_root"
+              action="action_school_budget"
+              sequence="2"/>
+
+
+    <menuitem id="menu_school_salary_payment"
+              name="Salary Payments"
+              parent="menu_school_finance_root"
+              action="action_school_salary_payment"
+              sequence="5"/>
+
+    <menuitem id="menu_school_inventory_root"
+              name="Inventory &amp; Assets"
+              parent="menu_school_root"
+              sequence="80"
+              groups="ais_school_management_system.group_school_admin"/>
+
+    <menuitem id="menu_school_procurement"
+              name="Procurement"
+              parent="menu_school_inventory_root"
+              action="action_school_procurement"
+              sequence="3"/>
+
+
+    <menuitem id="menu_school_inventory_item"
+              name="Inventory Items"
+              parent="menu_school_inventory_root"
+              action="action_school_inventory_item"
+              sequence="10"/>
+    <menuitem
+            id="menu_school_inventory_item_issue"
+            name="Inventory Item Issues"
+            parent="menu_school_inventory_root"
+            action="action_school_inventory_item_issue"
+            sequence="20"/>
+
+
+    <menuitem id="menu_school_asset"
+              name="Asset Management"
+              parent="menu_school_inventory_root"
+              action="action_school_asset"
+              sequence="4"/>
+
+
+    <menuitem id="menu_school_maintenance_request"
+              name="Maintenance Requests"
+              parent="menu_school_inventory_root"
+              action="action_school_maintenance_request"
+              sequence="30"/>
+
+
+</odoo>
+
+

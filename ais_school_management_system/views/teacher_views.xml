@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================
+         Teacher Views
+    ============================================================ -->
+    <record id="view_school_teacher_list" model="ir.ui.view">
+        <field name="name">school.teacher.list</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+
+            <list>
+                <field name="staff_id"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="qualification"/>
+                <field name="experience"/>
+                <field name="joining_date"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_teacher_form" model="ir.ui.view">
+        <field name="name">school.teacher.form</field>
+        <field name="model">school.teacher</field>
+        <field name="arch" type="xml">
+
+            <form string="Staff">
+                <sheet>
+                    <!-- Header -->
+                    <div class="oe_title">
+                        <label for="employee_id"/>
+                        <h1>
+                            <field name="employee_id"/>
+                            <field name="image_1920"
+                                   widget="image"
+                                   class="oe_avatar"/>
+                        </h1>
+                    </div>
+                    <!-- Image + Basic -->
+                    <group>
+                        <group>
+
+                            <field name="staff_type"/>
+                            <field name="license_no" invisible="staff_type != 'driver'"/>
+                            <field name="license_expiry" invisible="staff_type != 'driver'"/>
+                            <field name="class_teacher_course_id"
+                                   invisible="staff_type != 'teacher'"/>
+                            <field name="staff_id"/>
+                            <field name="gender"/>
+                            <field name="date_of_birth"/>
+                            <field name="age" readonly="1"/>
+                        </group>
+
+                        <group>
+                            <field name="joining_date"/>
+                            <field name="qualification"/>
+                            <field name="experience"/>
+                            <field name="work_type"/>
+                            <field name="salary"/>
+                            <field name="active"/>
+                        </group>
+
+                    </group>
+
+                    <notebook>
+                        <!-- Contact -->
+                        <page string="Contact Details">
+                            <group>
+                                <group string="Contact">
+                                    <field name="phone"/>
+                                    <field name="mobile"/>
+                                    <field name="email"/>
+                                    <field name="emergency_contact"/>
+                                </group>
+                                <group string="Other">
+                                    <field name="blood_group"/>
+                                </group>
+                            </group>
+                            <group string="Address">
+                                <field name="address"/>
+                            </group>
+                        </page>
+
+                        <!-- Academic -->
+                        <page string="Academic Details" invisible="staff_type != 'teacher'">
+
+                            <group>
+                                <group string="Subjects">
+                                    <field name="subject_ids" widget="many2many_tags"/>
+                                </group>
+                                <group string="Classes">
+                                    <field name="course_ids" widget="many2many_tags"/>
+                                </group>
+                            </group>
+
+                            <group string="Class Teacher">
+                                <field name="class_teacher_course_id"/>
+                            </group>
+                        </page>
+
+                        <page string="Timetable" invisible="staff_type != 'teacher'">
+
+                            <field name="timetable_line_ids">
+                                <list>
+                                    <field name="day"/>
+                                    <field name="subject_id"/>
+                                    <field name="start_time" widget="float_time"/>
+                                    <field name="end_time" widget="float_time"/>
+                                    <field name="room_no"/>
+                                </list>
+                            </field>
+
+                        </page>
+
+                        <page string="Class Students"
+                              invisible="staff_type != 'teacher' or not class_teacher_course_id">
+
+                            <field name="class_student_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="admission_no"/>
+                                    <field name="roll_no"/>
+                                    <field name="academic_year_id"/>
+                                    <field name="course_id"/>
+                                    <field name="batch_id"/>
+                                    <field name="phone"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+
+                        </page>
+
+                        <!-- Salary -->
+                        <page string="Salary Payments">
+                            <field name="salary_payment_ids" readonly="1">
+                                <list>
+                                    <field name="month"/>
+                                    <field name="year"/>
+                                    <field name="amount"/>
+                                    <field name="payment_date"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Personal Details">
+                            <group>
+                                <group>
+                                    <field name="marital_status"/>
+                                    <field name="nationality"/>
+                                    <field name="id_proof_type"/>
+                                    <field name="id_proof_no"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Bank Details">
+                            <group>
+                                <group>
+                                    <field name="bank_name"/>
+                                    <field name="bank_account_no"/>
+                                    <field name="ifsc_code"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Documents">
+                            <group>
+                                <field name="experience_certificate"
+                                       filename="experience_certificate_filename"/>
+                                <field name="experience_certificate_filename" invisible="1"/>
+                            </group>
+                        </page>
+
+                        <!-- Notes -->
+                        <page string="Notes">
+
+                            <field name="notes"
+                                   placeholder="Additional notes..."/>
+
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_teacher" model="ir.actions.act_window">
+        <field name="name">Teachers</field>
+        <field name="res_model">school.teacher</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

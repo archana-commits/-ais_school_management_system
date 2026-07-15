@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+    <record id="view_school_exam_schedule_list" model="ir.ui.view">
+        <field name="name">school.exam.schedule.list</field>
+        <field name="model">school.exam.schedule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="exam_date"/>
+                <field name="exam_type"/>
+                <field name="course_id"/>
+                <field name="batch_id"/>
+                <field name="subject_id"/>
+                <field name="start_time"/>
+                <field name="end_time"/>
+                <field name="room_no"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_exam_schedule_form" model="ir.ui.view">
+        <field name="name">school.exam.schedule.form</field>
+        <field name="model">school.exam.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Exam Schedule">
+                <header>
+                    <button name="action_confirm"
+                            string="Confirm"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_done"
+                            string="Mark Done"
+                            type="object"
+                            class="btn-success"
+                            invisible="state != 'confirmed'"/>
+
+                    <button name="action_cancel"
+                            string="Cancel"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state in ['done','cancelled']"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,confirmed,done,cancelled"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group string="Exam Details">
+                            <field name="exam_type"/>
+                            <field name="academic_year_id"/>
+                            <field name="course_id"/>
+                            <field name="batch_id"/>
+                            <field name="subject_id"/>
+                        </group>
+
+                        <group string="Schedule">
+                            <field name="exam_date"/>
+                            <field name="start_time" widget="float_time"/>
+                            <field name="end_time" widget="float_time"/>
+                            <field name="room_no"/>
+                            <field name="invigilator_id"/>
+                        </group>
+                    </group>
+
+                    <group string="Marks">
+                        <field name="max_marks"/>
+                        <field name="pass_marks"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_exam_schedule" model="ir.actions.act_window">
+        <field name="name">Exam Schedules</field>
+        <field name="res_model">school.exam.schedule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+</odoo>

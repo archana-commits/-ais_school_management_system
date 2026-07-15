@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- =========================
+         Library Issue Tree
+    ========================== -->
+    <record id="view_school_library_issue_tree" model="ir.ui.view">
+        <field name="name">school.library.issue.tree</field>
+        <field name="model">school.library.issue</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="book_id"/>
+                <field name="student_id"/>
+                <field name="teacher_id"/>
+                <field name="issue_date"/>
+                <field name="return_date"/>
+                <field name="fine_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- =========================
+         Library Issue Form
+    ========================== -->
+    <record id="view_school_library_issue_form" model="ir.ui.view">
+        <field name="name">school.library.issue.form</field>
+        <field name="model">school.library.issue</field>
+        <field name="arch" type="xml">
+            <form string="Library Issue">
+                <header>
+                    <button name="action_issue_book"
+                            string="Issue Book"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_return_book"
+                            string="Return Book"
+                            type="object"
+                            class="btn-success"
+                            invisible="state != 'issued'"/>
+
+                    <button name="action_pay_fine_and_return"
+                            string="Pay Fine and Return"
+                            type="object"
+                            class="btn-warning"
+                            invisible="state != 'late'"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,issued,returned,late"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="book_id"
+                                   domain="[('available_copies', '>', 0)]"/>
+
+                            <field name="borrower_type" widget="radio"/>
+
+                            <field name="student_id"
+                                   invisible="borrower_type != 'student'"
+                                   required="borrower_type == 'student'"/>
+
+                            <field name="course_id"
+                                   invisible="borrower_type != 'student'"/>
+
+                            <field name="batch_id"
+                                   invisible="borrower_type != 'student'"/>
+
+                            <field name="teacher_id"
+                                   invisible="borrower_type != 'teacher'"
+                                   required="borrower_type == 'teacher'"/>
+                        </group>
+
+                        <group>
+                            <field name="issue_date"/>
+                            <field name="due_date" />
+                            <field name="return_date"/>
+                            <field name="fine_amount"/>
+                            <field name="fine_paid" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- =========================
+         Library Issue Search
+    ========================== -->
+    <record id="view_school_library_issue_search" model="ir.ui.view">
+        <field name="name">school.library.issue.search</field>
+        <field name="model">school.library.issue</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="book_id"/>
+                <field name="student_id"/>
+                <field name="teacher_id"/>
+                <filter name="issued"
+                        string="Issued"
+                        domain="[('state','=','issued')]"/>
+                <filter name="returned"
+                        string="Returned"
+                        domain="[('state','=','returned')]"/>
+                <filter name="late"
+                        string="Late"
+                        domain="[('state','=','late')]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- =========================
+         Library Issue Action
+    ========================== -->
+    <record id="action_school_library_issue" model="ir.actions.act_window">
+        <field name="name">Book Issues</field>
+        <field name="res_model">school.library.issue</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_school_library_issue_search"/>
+    </record>
+
+
+
+</odoo>

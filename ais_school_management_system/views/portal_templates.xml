@@ -1,0 +1,1169 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<odoo>
+
+    <template id="portal_breadcrumb_school"
+              name="Portal: School Breadcrumbs"
+              inherit_id="portal.portal_breadcrumbs"
+              priority="30">
+
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+
+            <!-- School Dashboard -->
+            <li t-if="page_name == 'school_home'"
+                class="breadcrumb-item active">
+                <span>My School</span>
+            </li>
+
+            <!-- Students -->
+            <li t-if="page_name == 'school_students'"
+                class="breadcrumb-item active">
+                <span>Students</span>
+            </li>
+
+            <!-- Attendance -->
+            <li t-if="page_name == 'school_attendance'"
+                class="breadcrumb-item active">
+                <span>Attendance</span>
+            </li>
+
+            <!-- Exam Results -->
+            <li t-if="page_name == 'school_exam_results'"
+                class="breadcrumb-item active">
+                <span>Exam Results</span>
+            </li>
+
+            <!-- Fees -->
+            <li t-if="page_name == 'school_fees'"
+                class="breadcrumb-item active">
+                <span>Fees</span>
+            </li>
+
+        </xpath>
+    </template>
+
+
+    <template id="portal_home_school" name="Portal Home: School" inherit_id="portal.portal_my_home"
+              customize_show="True" priority="25">
+        <div id="portal_client_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="title">My School</t>
+                <t t-set="url" t-value="'/my/school'"/>
+                <t t-set="text">View attendance, fees, exams and assignments</t>
+                <t t-set="placeholder_count" t-value="'school_count'"/>
+            </t>
+        </div>
+    </template>
+
+
+    <template id="portal_school_home_page"
+              name="My School Dashboard">
+
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4">
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+                <h2>My School Dashboard</h2>
+
+                <div class="row mt-4">
+
+                    <div class="col-md-3 mb-3">
+                        <a href="/my/school/students"
+                           class="btn btn-secondary w-100 p-4">
+                            Students
+                        </a>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <a href="/my/school/attendance"
+                           class="btn btn-primary w-100 p-4">
+                            Attendance
+                        </a>
+                    </div>
+
+
+                    <div class="col-md-3 mb-3">
+                        <a href="/my/school/exam-results"
+                           class="btn btn-success w-100 p-4">
+                            Exam Results
+                        </a>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <a href="/my/school/communication"
+                           class="btn btn-info w-100 p-4">
+                            Communication
+                        </a>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <a href="/my/school/homework" class="btn btn-warning w-100 p-4">
+                            Homework
+                        </a>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <a href="/my/school/announcements" class="btn btn-danger w-100 p-4">
+                            Announcements
+                        </a>
+                    </div>
+
+                    <div class="col-md-3 mb-3">
+                        <a href="/my/school/fees"
+                           class="btn btn-dark w-100 p-4">
+                            Fees
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </t>
+
+    </template>
+
+
+    <template id="portal_school_students" name="Class Wise Students">
+        <t t-call="website.layout">
+
+            <div class="container my-5">
+
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+                <t t-call="portal.portal_searchbar">
+                    <t t-set="title">Students</t>
+                </t>
+
+                <h2 class="mb-4">Students</h2>
+
+                <t t-if="student_groups">
+
+                    <t t-foreach="student_groups" t-as="group">
+
+                        <div class="mb-5">
+
+                            <h4 class="mb-3">
+                                Class:
+                                <t t-esc="group['course'].name if group['course'] else 'No Class'"/>
+                            </h4>
+
+                            <div class="list-group">
+
+                                <t t-foreach="group['students']" t-as="std">
+
+                                    <a t-att-href="'/my/school/student/%s' % std.id"
+                                       class="list-group-item list-group-item-action py-3">
+
+                                        <div class="d-flex justify-content-between align-items-start">
+
+                                            <div>
+                                                <h6 class="mb-1 fw-bold">
+                                                    <t t-esc="std.name"/>
+                                                </h6>
+
+                                                <div class="text-muted small">
+                                                    Admission No:
+                                                    <t t-esc="std.admission_no or '-'"/>
+                                                    |
+                                                    Roll No:
+                                                    <t t-esc="std.roll_no or '-'"/>
+                                                </div>
+
+                                                <div class="text-muted small">
+                                                    Class:
+                                                    <t t-esc="std.course_id.name or '-'"/>
+                                                    |
+                                                    Batch:
+                                                    <t t-esc="std.batch_id.name or '-'"/>
+                                                </div>
+                                            </div>
+
+                                            <div>
+                                                <span t-if="std.state == 'active'"
+                                                      class="badge bg-success">
+                                                    Active
+                                                </span>
+
+                                                <span t-elif="std.state == 'admitted'"
+                                                      class="badge bg-info">
+                                                    Admitted
+                                                </span>
+
+                                                <span t-elif="std.state == 'graduated'"
+                                                      class="badge bg-secondary">
+                                                    Graduated
+                                                </span>
+
+                                                <span t-else=""
+                                                      class="badge bg-warning text-dark">
+                                                    <t t-esc="std.state"/>
+                                                </span>
+                                            </div>
+
+                                        </div>
+
+                                    </a>
+
+                                </t>
+
+                            </div>
+
+                        </div>
+
+                    </t>
+
+                </t>
+
+                <t t-if="not student_groups">
+                    <div class="alert alert-info">
+                        No students found.
+                    </div>
+                </t>
+
+            </div>
+
+        </t>
+    </template>
+
+    <template id="portal_school_student_detail"
+              name="Student Portal Detail"
+              inherit_id="portal.portal_sidebar">
+
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+
+            <div class="row g-4">
+
+                <!-- Sidebar -->
+                <aside class="col-12 col-lg-4 col-xxl-3 d-print-none">
+                    <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+
+                        <div class="bg-primary text-white text-center p-4">
+                            <img t-if="student.image_1920"
+                                 t-att-src="'/web/image/school.student/%s/image_1920' % student.id"
+                                 class="rounded-circle border border-3 border-white shadow-sm mb-3"
+                                 style="width:100px;height:100px;object-fit:cover;"/>
+
+                            <div t-if="not student.image_1920"
+                                 class="rounded-circle bg-white text-muted mx-auto d-flex align-items-center justify-content-center mb-3"
+                                 style="width:100px;height:100px;">
+                                No Photo
+                            </div>
+
+                            <h5 class="mb-1 fw-bold">
+                                <t t-esc="student.name"/>
+                            </h5>
+                            <small>
+                                Admission No:
+                                <t t-esc="student.admission_no"/>
+                            </small>
+                        </div>
+
+                        <div class="p-3">
+                            <a t-att-href="'/my/school/student/%s/report-card' % student.id"
+                               class="btn btn-primary w-100 mb-2"
+                               target="_blank">
+                                <i class="fa fa-print me-1"/>
+                                Print Report Card
+                            </a>
+
+                            <a href="/my/school/students"
+                               class="btn btn-outline-secondary w-100">
+                                <i class="fa fa-arrow-left me-1"/>
+                                Back to Students
+                            </a>
+                        </div>
+
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <div class="col-12 col-lg-8 col-xxl-9">
+
+                    <div class="card border-0 shadow-sm rounded-4 mb-4">
+                        <div class="card-header bg-white border-0 p-4">
+                            <h4 class="mb-0 fw-bold">
+                                Student Profile
+                            </h4>
+                            <small class="text-muted">
+                                Complete student academic and personal details
+                            </small>
+                        </div>
+
+                        <div class="card-body p-4">
+
+                            <!-- Basic Details -->
+                            <div class="mb-4">
+                                <h5 class="fw-bold border-bottom pb-2 mb-3">
+                                    Basic Details
+                                </h5>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted">Student Name</label>
+                                        <div class="form-control bg-light">
+                                            <t t-esc="student.name"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted">Admission No</label>
+                                        <div class="form-control bg-light">
+                                            <t t-esc="student.admission_no"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted">Roll No</label>
+                                        <div class="form-control bg-light">
+                                            <t t-esc="student.roll_no"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted">Status</label>
+                                        <div class="form-control bg-light">
+                                            <t t-esc="student.state"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Academic Details -->
+                            <div class="mb-4">
+                                <h5 class="fw-bold border-bottom pb-2 mb-3">
+                                    Academic Details
+                                </h5>
+
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label text-muted">Class</label>
+                                        <div class="form-control bg-light">
+                                            <t t-esc="student.course_id.name"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label text-muted">Batch</label>
+                                        <div class="form-control bg-light">
+                                            <t t-esc="student.batch_id.name"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label text-muted">Academic Year</label>
+                                        <div class="form-control bg-light">
+                                            <t t-esc="student.academic_year_id.name"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Personal Information -->
+                            <div>
+                                <h5 class="fw-bold border-bottom pb-2 mb-3">
+                                    Personal Information
+                                </h5>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted">Email</label>
+                                        <div class="form-control bg-light">
+                                            <t t-esc="student.email"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted">Phone</label>
+                                        <div class="form-control bg-light">
+                                            <t t-esc="student.phone"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted">Gender</label>
+                                        <div class="form-control bg-light">
+                                            <t t-esc="student.gender"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label text-muted">Date of Birth</label>
+                                        <div class="form-control bg-light">
+                                            <t t-esc="student.date_of_birth"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </xpath>
+    </template>
+
+
+    <template id="portal_school_attendance" name="Student Attendance">
+        <t t-call="website.layout">
+            <div class="container my-5">
+
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+                <t t-call="portal.portal_searchbar">
+                    <t t-set="title">Attendance</t>
+                </t>
+                <h2>Attendance</h2>
+
+                <table class="table table-bordered table-striped mt-4">
+                    <tbody>
+                        <t t-if="attendance_groups">
+                            <t t-foreach="attendance_groups" t-as="group">
+                                <h4 class="mt-4 mb-2">
+                                    Date:
+                                    <t t-esc="group['date']"/>
+                                </h4>
+
+                                <table class="table table-bordered table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Student Name</th>
+                                            <th>Class</th>
+                                            <th>Batch</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="group['lines']" t-as="line">
+                                            <tr>
+                                                <td>
+                                                    <t t-esc="line.student_id.name"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="line.attendance_id.course_id.name"/>
+                                                </td>
+                                                <td>
+                                                    <t t-esc="line.attendance_id.batch_id.name"/>
+                                                </td>
+                                                <td>
+                                                    <t t-if="line.absent">
+                                                        <span class="badge bg-danger">Absent</span>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="badge bg-success">Present</span>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    No attendance found.
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+
+    <template id="portal_school_exam_results" name="Student Exam Results">
+        <t t-call="website.layout">
+            <div class="container my-5">
+
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+                <t t-call="portal.portal_searchbar">
+                    <t t-set="title">Exam Results</t>
+                </t>
+
+                <div class="mb-4">
+                    <h2 class="fw-bold mb-1">Exam Results</h2>
+                    <p class="text-muted mb-0">Student subject wise exam performance</p>
+                </div>
+
+                <t t-if="exam_groups">
+                    <t t-foreach="exam_groups" t-as="group">
+
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">
+                                Exam Date:
+                                <span class="text-primary">
+                                    <t t-esc="group['date']"/>
+                                </span>
+                            </h5>
+
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>Student</th>
+                                            <th>Subject</th>
+                                            <th>Marks</th>
+                                            <th>Max Marks</th>
+                                            <th>Pass Marks</th>
+                                            <th>Percentage</th>
+                                            <th>Grade</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody>
+                                        <t t-foreach="group['lines']" t-as="line">
+                                            <tr>
+                                                <td class="fw-semibold">
+                                                    <t t-esc="line.student_id.name"/>
+                                                </td>
+
+                                                <td>
+                                                    <t t-esc="line.subject_id.name"/>
+                                                </td>
+
+                                                <td>
+                                                    <t t-esc="line.marks"/>
+                                                </td>
+
+                                                <td>
+                                                    <t t-esc="line.max_marks"/>
+                                                </td>
+
+                                                <td>
+                                                    <t t-esc="line.pass_marks"/>
+                                                </td>
+
+                                                <td class="fw-semibold text-primary">
+                                                    <t t-esc="line.percentage"/>%
+                                                </td>
+
+                                                <td class="fw-semibold">
+                                                    <t t-esc="line.grade"/>
+                                                </td>
+
+                                                <td>
+                                                    <t t-if="line.status == 'pass'">
+                                                        <span class="badge bg-success">Pass</span>
+                                                    </t>
+                                                    <t t-if="line.status == 'fail'">
+                                                        <span class="badge bg-danger">Fail</span>
+                                                    </t>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </t>
+                </t>
+
+                <t t-if="not exam_groups">
+                    <div class="alert alert-info">
+                        No exam results found.
+                    </div>
+                </t>
+
+            </div>
+        </t>
+    </template>
+
+
+    <template id="portal_parent_teacher_communication" name="Parent Teacher Communication">
+        <t t-call="portal.portal_layout">
+            <div class="container mt-4">
+                <h3>Parent Teacher Communication</h3>
+
+                <form action="/my/school/communication/send" method="post">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label>Parent Name</label>
+                            <input type="text" name="parent_name" class="form-control" required="required"/>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Student</label>
+                            <select name="student_id" class="form-control" required="required">
+                                <option value="">Select Student</option>
+                                <t t-foreach="students" t-as="std">
+                                    <option t-att-value="std.id">
+                                        <t t-esc="std.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label>Class</label>
+                            <select name="course_id" class="form-control" required="required">
+                                <option value="">Select Class</option>
+                                <t t-foreach="courses" t-as="course">
+                                    <option t-att-value="course.id">
+                                        <t t-esc="course.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <label>Teacher</label>
+                        <select name="teacher_id" class="form-control" required="required">
+                            <t t-foreach="request.env['school.teacher'].sudo().search([])" t-as="teacher">
+                                <option t-att-value="teacher.id">
+                                    <t t-esc="teacher.employee_id.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Subject</label>
+                        <input type="text" name="subject" class="form-control" required="required"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Message</label>
+                        <textarea name="message" class="form-control" required="required"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+
+                <hr/>
+
+                <h4>Previous Messages</h4>
+
+                <t t-foreach="communications" t-as="comm">
+                    <div class="card mb-2">
+                        <div class="card-body">
+                            <h5 t-esc="comm.subject"/>
+
+                            <p>
+                                <b>Student:</b>
+                                <t t-esc="comm.student_id.name"/>
+                            </p>
+
+                            <p>
+                                <b>Parent:</b>
+                                <t t-esc="comm.parent_id.name"/>
+                            </p>
+
+                            <p>
+                                <b>Class:</b>
+                                <t t-esc="comm.student_id.course_id.name if comm.student_id.course_id else ''"/>
+                            </p>
+
+                            <p>
+                                <b>Message:</b>
+                                <t t-esc="comm.message"/>
+                            </p>
+
+                            <p>
+                                <b>Reply:</b>
+                                <t t-esc="comm.reply or 'No reply yet'"/>
+                            </p>
+
+                            <span class="badge bg-info" t-esc="comm.state"/>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+
+    <!-- =========================
+        PORTAL HOMEWORK
+    ========================== -->
+    <template id="portal_school_homework" name="School Homework Portal">
+        <t t-call="portal.portal_layout">
+
+            <div class="container my-5">
+                <t t-set="breadcrumbs_searchbar" t-value="True"/>
+
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+
+                    <div>
+                        <h2 class="fw-bold text-primary mb-1">
+                            Homework
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            View homework, assignments and due dates
+                        </p>
+                    </div>
+
+                    <a href="/my/school"
+                       class="btn btn-outline-secondary">
+                        <i class="fa fa-arrow-left me-1"/>
+                        Back
+                    </a>
+
+                </div>
+
+
+                <!-- Homework List -->
+                <t t-if="homeworks">
+
+                    <div class="row">
+
+                        <t t-foreach="homeworks" t-as="hw">
+
+                            <div class="col-lg-6 mb-4">
+
+                                <div class="card border-0 shadow-sm h-100 rounded-4">
+
+                                    <!-- Card Header -->
+                                    <div class="card-header bg-primary text-white rounded-top-4 border-0">
+
+                                        <div class="d-flex justify-content-between align-items-center">
+
+                                            <h5 class="mb-0 fw-bold">
+                                                <t t-esc="hw.name"/>
+                                            </h5>
+
+                                            <span class="badge bg-light text-dark px-3 py-2">
+                                                Homework
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- Card Body -->
+                                    <div class="card-body p-4">
+
+                                        <div class="mb-3">
+
+                                            <p class="mb-2">
+                                                <i class="fa fa-user text-primary me-2"/>
+                                                <strong>Teacher:</strong>
+                                                <t t-esc="hw.teacher_id.employee_id.name if hw.teacher_id and hw.teacher_id.employee_id else ''"/>
+                                            </p>
+
+                                            <p class="mb-2">
+                                                <i class="fa fa-book text-success me-2"/>
+                                                <strong>Subject:</strong>
+                                                <t t-esc="hw.subject_id.name"/>
+                                            </p>
+
+                                            <p class="mb-2">
+                                                <i class="fa fa-graduation-cap text-info me-2"/>
+                                                <strong>Class:</strong>
+                                                <t t-esc="hw.course_id.name"/>
+                                            </p>
+
+                                            <p class="mb-2">
+                                                <i class="fa fa-calendar text-dark me-2"/>
+                                                <strong>Homework Date:</strong>
+                                                <t t-esc="hw.homework_date"/>
+                                            </p>
+
+                                            <p class="mb-0">
+                                                <i class="fa fa-clock text-danger me-2"/>
+                                                <strong>Due Date:</strong>
+                                                <t t-esc="hw.due_date"/>
+                                            </p>
+
+                                        </div>
+
+                                        <hr/>
+
+                                        <!-- Description -->
+                                        <div class="homework-description">
+
+                                            <h6 class="fw-bold text-dark mb-2">
+                                                Homework Details
+                                            </h6>
+
+                                            <div class="text-muted">
+                                                <div t-field="hw.description"/>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </t>
+
+                    </div>
+
+                </t>
+
+                <h3 class="mt-5 mb-3">Assignments</h3>
+
+                <t t-if="assignments">
+                    <div class="row">
+                        <t t-foreach="assignments" t-as="assignment">
+                            <div class="col-lg-6 mb-4">
+                                <div class="card border-0 shadow-sm h-100 rounded-4">
+
+                                    <div class="card-header bg-primary text-white rounded-top-4 border-0">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <h5 class="mb-0 fw-bold">
+                                                <t t-esc="assignment.name"/>
+                                            </h5>
+
+                                            <span class="badge bg-light text-dark px-3 py-2">
+                                                Assignment
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="card-body p-4">
+
+                                        <div class="mb-3">
+
+                                            <p class="mb-2">
+                                                <i class="fa fa-user text-primary me-2"/>
+                                                <strong>Teacher:</strong>
+                                                <t t-esc="assignment.teacher_id.employee_id.name if assignment.teacher_id and assignment.teacher_id.employee_id else ''"/>
+                                            </p>
+
+                                            <p class="mb-2">
+                                                <i class="fa fa-book text-success me-2"/>
+                                                <strong>Subject:</strong>
+                                                <t t-esc="assignment.subject_id.name"/>
+                                            </p>
+
+                                            <p class="mb-2">
+                                                <i class="fa fa-graduation-cap text-info me-2"/>
+                                                <strong>Class:</strong>
+                                                <t t-esc="assignment.course_id.name"/>
+                                            </p>
+
+                                            <p t-if="assignment.batch_id" class="mb-2">
+                                                <i class="fa fa-users text-warning me-2"/>
+                                                <strong>Division:</strong>
+                                                <t t-esc="assignment.batch_id.name"/>
+                                            </p>
+
+                                            <p class="mb-2">
+                                                <i class="fa fa-calendar text-dark me-2"/>
+                                                <strong>Assigned Date:</strong>
+                                                <t t-esc="assignment.assign_date"/>
+                                            </p>
+
+                                            <p class="mb-0">
+                                                <i class="fa fa-clock text-danger me-2"/>
+                                                <strong>Due Date:</strong>
+                                                <t t-esc="assignment.due_date"/>
+                                            </p>
+
+                                        </div>
+
+                                        <hr/>
+
+                                        <div class="homework-description">
+                                            <h6 class="fw-bold text-dark mb-2">
+                                                Assignment Details
+                                            </h6>
+
+                                            <div class="text-muted">
+                                                <div t-field="assignment.description"/>
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+
+                <t t-else="">
+                    <p class="text-muted">No assignments available.</p>
+                </t>
+
+
+                <!-- Empty State -->
+                <t t-if="not homeworks">
+
+                    <div class="text-center py-5">
+
+                        <div class="mb-3">
+                            <i class="fa fa-book fa-4x text-muted"/>
+                        </div>
+
+                        <h4 class="fw-bold text-muted">
+                            No Homework Found
+                        </h4>
+
+                        <p class="text-muted">
+                            There are currently no published homework records.
+                        </p>
+
+                        <a href="/my/school"
+                           class="btn btn-primary mt-2">
+                            Go Back
+                        </a>
+
+                    </div>
+
+                </t>
+
+            </div>
+
+        </t>
+    </template>
+
+
+    <!-- =========================
+          PORTAL ANNOUNCEMENTS
+    ========================== -->
+    <template id="portal_school_announcements" name="School Announcements Portal">
+        <t t-call="portal.portal_layout">
+
+            <div class="container my-5">
+
+                <!-- Page Header -->
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h2 class="fw-bold text-primary mb-1">
+                            Announcements
+                        </h2>
+
+                        <p class="text-muted mb-0">
+                            Latest school announcements and updates
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- Announcements -->
+                <t t-if="announcements">
+
+                    <div class="row">
+
+                        <t t-foreach="announcements" t-as="ann">
+
+                            <div class="col-lg-6 mb-4">
+
+                                <div class="card border-0 shadow-sm h-100 rounded-4">
+
+                                    <!-- Card Header -->
+                                    <div class="card-header bg-primary text-white rounded-top-4 border-0">
+
+                                        <div class="d-flex justify-content-between align-items-center">
+
+                                            <h5 class="mb-0 fw-bold">
+                                                <t t-esc="ann.name"/>
+                                            </h5>
+
+                                            <span class="badge bg-light text-dark px-3 py-2">
+                                                Published
+                                            </span>
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <!-- Card Body -->
+                                    <div class="card-body p-4">
+
+                                        <div class="mb-3">
+
+                                            <p class="mb-2">
+                                                <i class="fa fa-user text-primary me-2"/>
+                                                <strong>Teacher:</strong>
+                                                <t t-esc="ann.teacher_id.employee_id.name if ann.teacher_id and ann.teacher_id.employee_id else ''"/>
+                                            </p>
+
+                                            <p class="mb-2">
+                                                <i class="fa fa-graduation-cap text-success me-2"/>
+                                                <strong>Class:</strong>
+                                                <t t-esc="ann.course_id.name"/>
+                                            </p>
+
+                                            <p class="mb-0">
+                                                <i class="fa fa-calendar text-danger me-2"/>
+                                                <strong>Date:</strong>
+                                                <t t-esc="ann.announcement_date"/>
+                                            </p>
+
+                                        </div>
+
+                                        <hr/>
+
+                                        <!-- Description -->
+                                        <div class="announcement-description">
+
+                                            <h6 class="fw-bold text-dark mb-2">
+                                                Announcement Details
+                                            </h6>
+
+                                            <div class="text-muted">
+                                                <div t-field="ann.description"/>
+                                            </div>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </t>
+
+                    </div>
+
+                </t>
+                <div class="mb-4">
+                    <a href="/my/school" class="btn btn-outline-secondary">
+                        <i class="fa fa-arrow-left me-1"/>
+                        Back
+                    </a>
+                </div>
+
+
+                <!-- Empty State -->
+                <t t-if="not announcements">
+
+                    <div class="text-center py-5">
+
+                        <div class="mb-3">
+                            <i class="fa fa-bullhorn fa-4x text-muted"/>
+                        </div>
+
+                        <h4 class="fw-bold text-muted">
+                            No Announcements Found
+                        </h4>
+
+                        <p class="text-muted">
+                            There are currently no published announcements.
+                        </p>
+
+
+                    </div>
+
+                </t>
+
+            </div>
+
+        </t>
+    </template>
+
+
+    <template id="portal_school_fees" name="School Fees">
+        <t t-call="portal.portal_layout">
+            <div class="container my-5">
+
+                <h2>Student Fees</h2>
+
+                <t t-if="payment_success">
+                    <div class="alert alert-success">
+                        Payment completed successfully.
+                    </div>
+                </t>
+
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Due Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <t t-foreach="payment_lines" t-as="line">
+                            <tr>
+                                <td>
+                                    <t t-esc="line.student_id.name"/>
+                                </td>
+
+                                <td>
+                                    <t t-esc="line.due_date"/>
+                                </td>
+                                <td>
+                                    <t t-esc="line.amount"/>
+                                </td>
+                                <td>
+                                    <t t-esc="line.state"/>
+                                </td>
+                                <td>
+                                    <t t-if="line.state == 'paid'">
+                                        <span class="badge bg-success">Paid</span>
+                                    </t>
+
+                                    <t t-elif="line.invoice_id and line.invoice_id.payment_state == 'paid'">
+                                        <span class="badge bg-success">Paid</span>
+                                    </t>
+
+                                    <t t-else="">
+                                        <a t-att-href="'/my/school/payment-line/%s/pay' % line.id"
+                                           class="btn btn-primary btn-sm">
+                                            Pay
+                                        </a>
+                                    </t>
+                                </td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_school_payment_template" name="School Fee Payment">
+        <t t-call="portal.portal_layout">
+            <div class="container my-5">
+
+                <h2>Fee Payment</h2>
+
+                <div class="card p-4">
+                    <p>
+                        <strong>Student:</strong>
+                        <t t-esc="line.student_id.name"/>
+                    </p>
+                    <p>
+                        <strong>Due Date:</strong>
+                        <t t-esc="line.due_date"/>
+                    </p>
+                    <p>
+                        <strong>Amount:</strong>
+                        <t t-esc="invoice.amount_residual"/>
+                    </p>
+                    <p>
+                        <strong>Status:</strong>
+                        <t t-esc="invoice.payment_state"/>
+                    </p>
+
+                    <form t-att-action="'/my/school/payment-line/%s/success' % line.id"
+                          method="post">
+                        <button type="submit" class="btn btn-success">
+                            Confirm Payment
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </t>
+    </template>
+
+</odoo>

@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- List View -->
+    <record id="view_school_student_list" model="ir.ui.view">
+        <field name="name">school.student.list</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="admission_no"/>
+                <field name="roll_no"/>
+                <field name="date_of_birth"/>
+                <field name="academic_year_id"/>
+                <field name="course_id"/>
+                <field name="batch_id"/>
+                <field name="age"/>
+                <field name="gender"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_school_student_form" model="ir.ui.view">
+        <field name="name">school.student.form</field>
+        <field name="model">school.student</field>
+        <field name="arch" type="xml">
+            <form string="Student">
+                <header>
+                    <button name="action_admit"
+                            type="object"
+                            string="Admit"
+                            class="btn-primary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_active"
+                            type="object"
+                            string="Set Active"
+                            class="btn-success"
+                            invisible="state != 'admitted'"/>
+
+                    <button name="action_create_portal_user"
+                            type="object"
+                            string="Create Portal Users"
+                            class="btn-primary"
+                            invisible="state != 'active' or (student_user_id and parent_user_id)"/>
+
+                    <button name="action_promote"
+                            string="Promote"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state == 'draft'"/>
+
+                    <button name="action_graduate"
+                            type="object"
+                            string="Graduate"
+                            class="btn-success"
+                            invisible="state != 'active'"/>
+
+                    <button name="action_generate_fee_lines"
+                            type="object"
+                            string="Generate Fee Lines"
+                            class="btn-primary"
+                            invisible="state == 'draft' or fee_generated"/>
+
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,admitted,active,graduated"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_student_invoices"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-file-text-o">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+
+                        <button name="action_view_documents"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-folder-open">
+                            <field name="document_count"
+                                   widget="statinfo"
+                                   string="Documents"/>
+                        </button>
+
+                    </div>
+
+                    <!-- Student Photo Right Side -->
+                    <div class="oe_right">
+                        <field name="image_1920"
+                               widget="image"
+                               class="oe_avatar"
+                               options="{'preview_image': 'image_1920'}"/>
+                    </div>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Student Name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Student Information">
+                            <field name="admission_no"/>
+                            <field name="roll_no"/>
+                            <field name="date_of_birth"/>
+                            <field name="age" readonly="1"/>
+                            <field name="gender"/>
+                            <field name="admission_date"/>
+                        </group>
+
+                        <group string="Academic Details">
+                            <field name="academic_year_id"/>
+                            <field name="course_id"/>
+                            <field name="batch_id"/>
+                            <field name="payment_frequency"/>
+                        </group>
+
+                        <group string="Contact Details">
+                            <field name="phone"/>
+                            <field name="email"/>
+                            <field name="address"/>
+                            <field name="student_user_id" invisible="1"/>
+                            <field name="parent_user_id" invisible="1"/>
+                        </group>
+
+                        <group string="Documents">
+                            <field name="document" filename="document_filename"/>
+                            <field name="document_filename" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Guardian Details">
+                            <group>
+                                <group string="Guardian Information">
+                                    <field name="guardian_name"/>
+                                    <field name="guardian_relation"/>
+                                    <field name="guardian_phone"/>
+                                </group>
+                                <group string="Other Details">
+                                    <field name="guardian_email"/>
+                                    <field name="guardian_occupation"/>
+                                    <field name="guardian_address"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Fees Details">
+                            <group>
+                                <group string="Fee Summary">
+                                    <field name="fee_structure_id" readonly="1"/>
+                                    <field name="total_fee_amount" readonly="1"/>
+                                    <field name="fee_generated" invisible="1"/>
+                                </group>
+                            </group>
+
+                            <separator string="Fee Details"/>
+                            <field name="student_fee_line_ids">
+                                <list editable="bottom">
+                                    <field name="fee_type"/>
+                                    <field name="amount"/>
+                                    <field name="optional_fee"/>
+                                </list>
+                            </field>
+
+                            <separator string="Payment Lines"/>
+                            <field name="payment_line_ids">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="due_date"/>
+                                    <field name="amount"/>
+                                    <field name="state" readonly="1"/>
+                                    <field name="invoice_id" readonly="1"/>
+                                    <button name="action_create_invoice"
+                                            type="object"
+                                            string="Create Invoice"
+                                            class="btn-primary"
+                                            invisible="invoice_id"/>
+
+                                    <button name="action_open_whatsapp_reminder"
+                                            type="object"
+                                            string="WhatsApp"
+                                            icon="fa-whatsapp"
+                                            class="btn-success"
+                                            invisible="state == 'paid'"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Academic History">
+                            <field name="academic_history_ids" readonly="1">
+                                <list>
+                                    <field name="academic_year_id"/>
+                                    <field name="course_id"/>
+                                    <field name="batch_id"/>
+                                    <field name="roll_no"/>
+                                    <field name="total_marks"/>
+                                    <field name="max_marks"/>
+                                    <field name="percentage"/>
+                                    <field name="grade"/>
+                                    <field name="grade_point"/>
+                                    <field name="result"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Attendance">
+                            <field name="attendance_line_ids" readonly="1">
+                                <list decoration-success="status == 'present'"
+                                      decoration-danger="status == 'absent'">
+
+                                    <field name="attendance_date"/>
+                                    <field name="attendance_type" string="Type"/>
+                                    <field name="subject_id" string="Subject"/>
+                                    <field name="faculty_id" string="Faculty"/>
+
+                                    <field name="status"
+                                           widget="badge"
+                                           decoration-success="status == 'present'"
+                                           decoration-danger="status == 'absent'"/>
+
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Exam Results">
+                            <field name="exam_schedule_id"/>
+
+                            <field name="filtered_exam_result_line_ids" readonly="1">
+                                <list>
+                                    <field name="exam_schedule_id"/>
+                                    <field name="course_id"/>
+                                    <field name="subject_id"/>
+                                    <field name="exam_date"/>
+                                    <field name="marks"/>
+                                    <field name="max_marks"/>
+                                    <field name="percentage"/>
+                                    <field name="grade"/>
+                                    <field name="grade_point"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Assignment Results">
+                            <field name="assignment_submission_ids" readonly="1">
+                                <list>
+                                    <field name="assignment_id" string="Assignment"/>
+                                    <field name="submitted_date"/>
+                                    <field name="marks"/>
+                                    <field name="state"/>
+                                    <field name="feedback"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Transport">
+                            <group>
+                                <field name="use_transport"/>
+                            </group>
+
+                            <group invisible="not use_transport">
+                                <field name="transport_route_id"/>
+                                <field name="transport_stop_id"/>
+                                <field name="transport_bus_id"/>
+                                <field name="transport_fee"/>
+                            </group>
+                        </page>
+                        <page string="Hostel">
+                            <group>
+                                <field name="use_hostel" string="Use Hostel"/>
+                            </group>
+
+                            <group invisible="not use_hostel">
+                                <field name="hostel_allocation_ids">
+                                    <list editable="bottom">
+                                        <field name="hostel_id"/>
+                                        <field name="room_id"/>
+                                        <field name="allocation_date"/>
+                                        <field name="leave_date"/>
+                                        <field name="fee_amount"/>
+                                        <field name="state"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </page>
+
+                        <page string="Documents">
+
+                            <field name="document_ids">
+                                <list editable="bottom">
+                                    <field name="document_type"/>
+                                    <field name="name"/>
+                                    <field name="file" filename="filename"/>
+
+                                </list>
+                            </field>
+
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_student" model="ir.actions.act_window">
+        <field name="name">Students</field>
+        <field name="res_model">school.student</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+</odoo>

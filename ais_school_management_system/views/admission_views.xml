@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_school_admission_list" model="ir.ui.view">
+        <field name="name">school.admission.list</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="application_no"/>
+                <field name="name"/>
+                <field name="phone"/>
+                <field name="email"/>
+                <field name="seat_allocated"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_admission_form" model="ir.ui.view">
+        <field name="name">school.admission.form</field>
+        <field name="model">school.admission</field>
+        <field name="arch" type="xml">
+            <form string="Admission">
+                <header>
+                    <button name="action_submit" type="object" string="Submit"
+                            class="btn-primary" invisible="state != 'draft'"/>
+
+                    <button name="action_approve" type="object" string="Approve"
+                            class="btn-success" invisible="state != 'submitted'"/>
+
+                    <button name="action_waiting" type="object" string="Waiting List"
+                            invisible="state != 'verified'"/>
+
+                    <button name="action_reject" type="object" string="Reject"
+                            class="btn-danger" invisible="state not in ['submitted', 'verified']"/>
+
+                    <button name="action_create_donation_fee"
+                            type="object"
+                            string="Create Donation Fee"
+                            class="btn-primary"
+                            invisible="donation_fee_id"/>
+
+                    <button name="action_enroll" type="object" string="Enroll Student"
+                            class="btn-primary" invisible="state != 'approved'"/>
+
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_admission_fees"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-money">
+                            <field name="fee_count" widget="statinfo" string="Fees"/>
+                        </button>
+                    </div>
+
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Applicant Name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Application Details">
+                            <field name="application_no"/>
+                            <field name="admission_date"/>
+                            <field name="date_of_birth"/>
+                            <field name="age"/>
+                            <field name="gender"/>
+                        </group>
+
+                        <group string="Academic Details">
+                            <field name="academic_year_id"/>
+                            <field name="course_id"/>
+                            <field name="batch_id"/>
+                            <field name="seat_allocated"/>
+                            <field name="student_id" readonly="1"/>
+                            <field name="fee_generated" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <group>
+                        <group string="Contact Details">
+                            <field name="phone"/>
+                            <field name="email"/>
+                        </group>
+
+                        <group string="Donation Payment">
+                            <field name="donation_fee_id" readonly="1"/>
+                            <field name="donation_paid" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Guardian Details">
+                            <group>
+                                <group string="Guardian Information">
+                                    <field name="guardian_name"/>
+                                    <field name="guardian_relation"/>
+                                    <field name="guardian_phone"/>
+                                </group>
+                                <group string="Other Details">
+                                    <field name="guardian_email"/>
+                                    <field name="guardian_occupation"/>
+                                    <field name="guardian_address"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Academic History">
+                            <group>
+                                <field name="previous_school"/>
+                                <field name="academic_history"/>
+                            </group>
+                        </page>
+
+                        <page string="Documents">
+                            <group>
+                                <field name="document" filename="document_filename"/>
+                                <field name="document_filename" invisible="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_school_admission" model="ir.actions.act_window">
+        <field name="name">Admissions</field>
+        <field name="res_model">school.admission</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

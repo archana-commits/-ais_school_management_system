@@ -1,0 +1,209 @@
+<odoo>
+
+    <template id="online_admission_form" name="Online Admission Form">
+        <t t-call="website.layout">
+
+            <section class="py-5" style="background:#f4f7fb;">
+                <div class="container">
+
+                    <div class="text-center mb-5">
+                        <h2 class="fw-bold">Online Admission Form</h2>
+                        <p class="text-muted">Fill in the details below to submit your admission application</p>
+                    </div>
+
+                    <div class="row justify-content-center">
+                        <div class="col-lg-10">
+
+                            <form action="/online/admission/submit"
+                                  method="post"
+                                  enctype="multipart/form-data"
+                                  class="bg-white rounded-4 shadow p-4 p-md-5">
+
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                                <div class="mb-4 pb-2 border-bottom">
+                                    <h5 class="fw-bold text-primary mb-1">Student Details</h5>
+                                    <small class="text-muted">Basic applicant information</small>
+                                </div>
+
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Applicant Name
+                                            <span class="text-danger">*</span>
+                                        </label>
+                                        <input type="text" name="name" class="form-control form-control-lg"
+                                               required="required"/>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-semibold">Age</label>
+                                        <input type="number" name="age" class="form-control form-control-lg"/>
+                                    </div>
+
+                                    <div class="col-md-3">
+                                        <label class="form-label fw-semibold">Gender</label>
+                                        <select name="gender" class="form-select form-select-lg">
+                                            <option value="">Select</option>
+                                            <option value="male">Male</option>
+                                            <option value="female">Female</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Phone</label>
+                                        <input type="text" name="phone" class="form-control form-control-lg"/>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Email</label>
+                                        <input type="email" name="email" class="form-control form-control-lg"/>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Address</label>
+                                        <textarea name="address" rows="3" class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="mt-5 mb-4 pb-2 border-bottom">
+                                    <h5 class="fw-bold text-primary mb-1">Admission Details</h5>
+                                    <small class="text-muted">Class and academic information</small>
+                                </div>
+
+                                <div class="row g-4">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Academic Year</label>
+                                        <select name="academic_year_id" class="form-select form-select-lg">
+                                            <option value="">Select</option>
+                                            <t t-foreach="academic_years" t-as="year">
+                                                <option t-att-value="year.id">
+                                                    <t t-esc="year.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Course / Class</label>
+                                        <select name="course_id" class="form-select form-select-lg">
+                                            <option value="">Select</option>
+                                            <t t-foreach="courses" t-as="course">
+                                                <option t-att-value="course.id">
+                                                    <t t-esc="course.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-semibold">Batch / Division</label>
+                                        <select name="batch_id" class="form-select form-select-lg">
+                                            <option value="">Select</option>
+                                            <t t-foreach="batches" t-as="batch">
+                                                <option t-att-value="batch.id">
+                                                    <t t-esc="batch.name"/>
+                                                </option>
+                                            </t>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Previous School</label>
+                                        <input type="text" name="previous_school" class="form-control form-control-lg"/>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Upload Document</label>
+                                        <input type="file" name="document" class="form-control form-control-lg"/>
+                                    </div>
+
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Academic History</label>
+                                        <textarea name="academic_history" rows="3" class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="mt-5 mb-4 pb-2 border-bottom">
+                                    <h5 class="fw-bold text-primary mb-1">Guardian Details</h5>
+                                    <small class="text-muted">Parent or guardian contact information</small>
+                                </div>
+
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Guardian Name</label>
+                                        <input type="text" name="guardian_name" class="form-control form-control-lg"/>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Relation</label>
+                                        <select name="guardian_relation" class="form-select form-select-lg">
+                                            <option value="">Select</option>
+                                            <option value="father">Father</option>
+                                            <option value="mother">Mother</option>
+                                            <option value="brother">Brother</option>
+                                            <option value="sister">Sister</option>
+                                            <option value="other">Other</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Guardian Phone</label>
+                                        <input type="text" name="guardian_phone" class="form-control form-control-lg"/>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Guardian Email</label>
+                                        <input type="email" name="guardian_email" class="form-control form-control-lg"/>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Guardian Occupation</label>
+                                        <input type="text" name="guardian_occupation"
+                                               class="form-control form-control-lg"/>
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-semibold">Guardian Address</label>
+                                        <textarea name="guardian_address" rows="2" class="form-control"/>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-end gap-2 mt-5">
+                                    <a href="/" class="btn btn-light btn-lg px-4">Cancel</a>
+                                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                                        Submit Application
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </t>
+    </template>
+
+    <template id="online_admission_thankyou" name="Admission Thank You">
+        <t t-call="website.layout">
+            <div class="container my-5 text-center">
+                <div class="alert alert-success">
+                    <h3>Application Submitted Successfully!</h3>
+                    <p>Your admission application has been submitted.</p>
+                </div>
+                <a href="/" class="btn btn-primary">Go Home</a>
+            </div>
+        </t>
+    </template>
+
+    <record id="menu_online_admission" model="website.menu">
+        <field name="name">Online Admission</field>
+        <field name="url">/online/admission</field>
+        <field name="parent_id" ref="website.main_menu"/>
+        <field name="sequence">20</field>
+    </record>
+
+</odoo>

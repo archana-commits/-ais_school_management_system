@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="action_report_student_report_card" model="ir.actions.report">
+        <field name="name">Report Card</field>
+        <field name="model">school.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ais_school_management_system.report_student_report_card_template</field>
+        <field name="report_file">ais_school_management_system.report_student_report_card_template</field>
+        <field name="binding_model_id" ref="model_school_student"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Report Card - %s' % object.name</field>
+    </record>
+
+
+    <template id="report_student_report_card_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="student">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 class="text-center">Report Card</h2>
+
+                        <h4>Student Details</h4>
+                        <table class="table table-bordered">
+                            <tr>
+                                <td>
+                                    <strong>Student</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="student.name"/>
+                                </td>
+                                <td>
+                                    <strong>Admission No</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="student.admission_no"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Roll No</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="student.roll_no"/>
+                                </td>
+                                <td>
+                                    <strong>Gender</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="dict(student._fields['gender'].selection).get(student.gender)"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Class</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="student.course_id.name"/>
+                                </td>
+                                <td>
+                                    <strong>Batch</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="student.batch_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Academic Year</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="student.academic_year_id.name"/>
+                                </td>
+                                <td>
+                                    <strong>Phone</strong>
+                                </td>
+                                <td>
+                                    <t t-esc="student.phone"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong>Address</strong>
+                                </td>
+                                <td colspan="3">
+                                    <t t-esc="student.address"/>
+                                </td>
+                            </tr>
+                        </table>
+
+
+                        <h4>Exam Result Details</h4>
+                        <table class="table table-bordered mt16">
+                            <thead>
+                                <tr>
+                                    <th>Exam</th>
+                                    <th>Subject</th>
+                                    <th>Exam Date</th>
+                                    <th>Marks</th>
+                                    <th>Max Marks</th>
+                                    <th>Percentage</th>
+                                    <th>Grade</th>
+                                    <th>Grade Point</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr t-foreach="student.exam_result_line_ids.filtered(lambda l: l.result_id.state == 'published')"
+                                    t-as="line">
+                                    <td>
+                                        <t t-esc="line.exam_schedule_id.display_name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.subject_id.name"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.exam_date"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.marks"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.max_marks"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="'%.2f' % line.percentage"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.grade"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="line.grade_point"/>
+                                    </td>
+                                    <td>
+                                        <t t-esc="dict(line._fields['status'].selection).get(line.status)"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

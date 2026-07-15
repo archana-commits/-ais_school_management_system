@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <!-- ============================================================
+         Student Attendance Views
+    ============================================================ -->
+
+    <record id="view_school_student_attendance_list" model="ir.ui.view">
+        <field name="name">school.student.attendance.list</field>
+        <field name="model">school.student.attendance</field>
+        <field name="arch" type="xml">
+            <list string="Daily Attendance">
+                <field name="date"/>
+                <field name="academic_year_id"/>
+                <field name="course_id"/>
+                <field name="batch_id"/>
+                <field name="attendance_type"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_student_attendance_form" model="ir.ui.view">
+        <field name="name">school.student.attendance.form</field>
+        <field name="model">school.student.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Student Attendance">
+                <header>
+                    <button name="action_load_students"
+                            string="Load Students"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'draft' or students_loaded"/>
+
+                    <button name="action_confirm"
+                            string="Confirm"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state != 'draft'"/>
+
+                    <button name="action_send_absent_mail"
+                            string="Send Absent Mail"
+                            type="object"
+                            class="btn-primary"
+                    />
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,confirmed"/>
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="date" readonly="1"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Attendance Details">
+                            <field name="date"/>
+                            <field name="academic_year_id"/>
+                            <field name="attendance_type"/>
+                        </group>
+
+                        <group string="Class Details">
+                            <field name="course_id" required="1"/>
+                            <field name="students_loaded" invisible="1"/>
+                            <field name="batch_id"/>
+                        </group>
+                    </group>
+
+                    <group string="Subject Wise Details"
+                           invisible="attendance_type != 'subject'">
+                        <group>
+                            <field name="subject_id"
+                                   required="attendance_type == 'subject'"/>
+                        </group>
+                        <group>
+                            <field name="faculty_id"/>
+                            <field name="available_subject_ids" invisible="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Attendance Summary">
+                        <field name="total_students" readonly="1"/>
+                        <field name="present_students" readonly="1"/>
+                        <field name="absent_students" readonly="1"/>
+                    </group>
+
+                    <notebook>
+                        <page string="Students">
+                            <field name="line_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="student_id"/>
+                                    <field name="present"/>
+                                    <field name="absent"/>
+                                    <field name="remarks"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_school_student_attendance" model="ir.actions.act_window">
+        <field name="name">Student Attendance</field>
+        <field name="res_model">school.student.attendance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+
+    <!-- ============================================================
+         Teacher Attendance Views
+    ============================================================ -->
+
+    <record id="view_school_teacher_attendance_list" model="ir.ui.view">
+        <field name="name">school.teacher.attendance.list</field>
+        <field name="model">school.teacher.attendance</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="teacher_id"/>
+                <field name="staff_type"/>
+                <field name="check_in"/>
+                <field name="check_out"/>
+                <field name="status"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_teacher_attendance_form" model="ir.ui.view">
+        <field name="name">school.teacher.attendance.form</field>
+        <field name="model">school.teacher.attendance</field>
+        <field name="arch" type="xml">
+            <form string="Staff Attendance">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="teacher_id"/>
+                            <field name="staff_type" readonly="1"/>
+                            <field name="date"/>
+                            <field name="status"/>
+                        </group>
+
+                        <group>
+                            <field name="check_in"/>
+                            <field name="check_out"/>
+                            <field name="remarks"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_school_teacher_attendance_search" model="ir.ui.view">
+        <field name="name">school.teacher.attendance.search</field>
+        <field name="model">school.teacher.attendance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="teacher_id"/>
+                <field name="date"/>
+                <field name="staff_type"/>
+
+                <filter name="teachers" string="Teachers" domain="[('staff_type','=','teacher')]"/>
+                <filter name="drivers" string="Drivers" domain="[('staff_type','=','driver')]"/>
+                <filter name="librarian" string="Librarian" domain="[('staff_type','=','librarian')]"/>
+                <filter name="accountant" string="Accountant" domain="[('staff_type','=','accountant')]"/>
+
+                <group>
+                    <filter name="group_staff_type" string="Staff Type" context="{'group_by':'staff_type'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by':'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+
+    <record id="action_school_teacher_attendance" model="ir.actions.act_window">
+        <field name="name">Teacher Attendance</field>
+        <field name="res_model">school.teacher.attendance</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- ============================================================
+         Leave Request Views
+    ============================================================ -->
+
+    <record id="view_school_leave_request_list" model="ir.ui.view">
+        <field name="name">school.leave.request.list</field>
+        <field name="model">school.leave.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="leave_type"/>
+                <field name="student_id"/>
+                <field name="teacher_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="total_days"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_leave_request_form" model="ir.ui.view">
+        <field name="name">school.leave.request.form</field>
+        <field name="model">school.leave.request</field>
+        <field name="arch" type="xml">
+            <form string="Leave Request">
+                <header>
+                    <button name="action_submit"
+                            type="object"
+                            string="Submit"
+                            class="btn-primary"
+                            invisible="state != 'draft'"
+                            groups="ais_school_management_system.group_school_user"/>
+
+                    <button name="action_approve"
+                            type="object"
+                            string="Approve"
+                            class="btn-success"
+                            invisible="state != 'submitted'"
+                            groups="ais_school_management_system.group_school_admin"/>
+
+
+                    <button name="action_reject"
+                            type="object"
+                            string="Reject"
+                            class="btn-danger"
+                            invisible="state != 'submitted'"
+                            groups="ais_school_management_system.group_school_admin"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,approved,rejected"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group string="Leave Details">
+                            <field name="name"/>
+                            <field name="leave_type"/>
+                            <field name="student_id"
+                                   invisible="leave_type != 'student'"
+                                   required="leave_type == 'student'"/>
+
+                            <field name="teacher_id"
+                                   invisible="leave_type != 'teacher'"
+                                   required="leave_type == 'teacher'"/>
+                        </group>
+
+                        <group string="Date Details">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="total_days" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <group string="Approval Details" invisible="state == 'draft'">
+                        <field name="approved_by" readonly="1"/>
+                        <field name="approved_date" readonly="1"/>
+                    </group>
+
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <record id="action_school_leave_request" model="ir.actions.act_window">
+        <field name="name">Leave Requests</field>
+        <field name="res_model">school.leave.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============================================================
+         Module Category
+    ============================================================ -->
+    <record id="module_category_school_management" model="ir.module.category">
+        <field name="name">School Management</field>
+        <field name="sequence">100</field>
+    </record>
+
+    <!-- ============================================================
+         Privilege
+    ============================================================ -->
+    <record id="privilege_school_management" model="res.groups.privilege">
+        <field name="name">School Management</field>
+        <field name="description">School Management Access Rights</field>
+        <field name="category_id" ref="module_category_school_management"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- ============================================================
+         School User
+         Basic access for daily operations
+    ============================================================ -->
+    <record id="group_school_user" model="res.groups">
+        <field name="name">School User</field>
+        <field name="privilege_id" ref="ais_school_management_system.privilege_school_management"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- ============================================================
+         School Admin
+         Full access to School Management
+    ============================================================ -->
+    <record id="group_school_admin" model="res.groups">
+        <field name="name">School Admin</field>
+        <field name="privilege_id" ref="ais_school_management_system.privilege_school_management"/>
+        <field name="implied_ids" eval="[(4, ref('group_school_user'))]"/>
+        <!--        <field name="users" eval="[(4, ref('base.user_admin'))]"/>-->
+    </record>
+
+
+    <!-- ============================================================
+     School Parent
+     Parent portal access
+============================================================ -->
+    <record id="group_school_parent" model="res.groups">
+        <field name="name">School Parent</field>
+        <field name="privilege_id" ref="ais_school_management_system.privilege_school_management"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+
+
+    <record id="group_school_student" model="res.groups">
+        <field name="name">School Student</field>
+        <field name="privilege_id" ref="ais_school_management_system.privilege_school_management"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+
+
+    <record id="rule_portal_own_student" model="ir.rule">
+        <field name="name">Portal: Own Students Only</field>
+        <field name="model_id" ref="model_school_student"/>
+        <field name="groups" eval="[(4, ref('group_school_parent')), (4, ref('group_school_student'))]"/>
+        <field name="domain_force">
+            ['|',
+            ('student_user_id', '=', user.id),
+            ('parent_user_id', '=', user.id)
+            ]
+        </field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="rule_portal_own_attendance_lines" model="ir.rule">
+        <field name="name">Portal: Own Attendance Lines Only</field>
+        <field name="model_id" ref="model_school_student_attendance_line"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">
+            ['|',
+            ('student_id.partner_id', '=', user.partner_id.id),
+            ('student_id.guardian_email', '=', user.login)
+            ]
+        </field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+    <record id="rule_portal_own_payment_lines" model="ir.rule">
+        <field name="name">Portal: Own Fee Lines Only</field>
+        <field name="model_id" ref="model_school_student_payment_line"/>
+        <field name="groups" eval="[(4, ref('base.group_portal'))]"/>
+        <field name="domain_force">
+            ['|',
+            ('student_id.partner_id', '=', user.partner_id.id),
+            ('student_id.guardian_email', '=', user.login)
+            ]
+        </field>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+    </record>
+
+</odoo>

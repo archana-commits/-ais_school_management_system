@@ -1,0 +1,175 @@
+.o_school_dashboard {
+    background: #f8f9fa;
+    min-height: 100vh;
+    padding: 24px;
+}
+
+/* Header */
+.dashboard-header {
+    margin-bottom: 24px;
+
+    h1 {
+        font-size: 28px;
+        font-weight: 600;
+        color: #714b67;
+        margin-bottom: 4px;
+    }
+
+    p {
+        color: #6c757d;
+        font-size: 14px;
+        margin: 0;
+    }
+}
+
+/* Common card */
+.o_school_dashboard .card {
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* KPI Cards */
+.dashboard-card {
+    min-height: 130px;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    .card-body {
+        padding: 22px;
+        position: relative;
+    }
+
+    span {
+        font-size: 13px;
+        font-weight: 600;
+        color: #6c757d;
+    }
+
+    h2 {
+        font-size: 32px;
+        font-weight: 700;
+        color: #212529;
+        margin-top: 12px;
+        margin-bottom: 0;
+    }
+
+    .dashboard-icon {
+        position: absolute;
+        right: 20px;
+        bottom: 18px;
+        font-size: 34px;
+        color: #714b67;
+        opacity: 0.25;
+    }
+
+    &:hover {
+        border-color: #714b67;
+        box-shadow: 0 4px 12px rgba(113, 75, 103, 0.18);
+        transform: translateY(-2px);
+    }
+}
+
+/* Remove old gradient colors */
+.premium-primary,
+.premium-success,
+.premium-warning,
+.premium-danger {
+    background: #ffffff;
+    color: #212529;
+}
+
+/* Mini cards */
+.mini-card {
+    min-height: 150px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    .card-body {
+        padding: 24px;
+    }
+
+    &:hover {
+        border-color: #714b67;
+        box-shadow: 0 4px 12px rgba(113, 75, 103, 0.18);
+        transform: translateY(-2px);
+    }
+}
+
+.icon-box {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 8px;
+    background: #f3edf2;
+    color: #714b67;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.mini-card h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 6px;
+}
+
+.mini-card p {
+    color: #6c757d;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Chart cards */
+.chart-card {
+    border-radius: 8px;
+    cursor: default;
+}
+
+.chart-card .card-header {
+    background: #ffffff;
+    border-bottom: 1px solid #e5e5e5;
+    padding: 14px 18px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #212529;
+}
+
+.chart-card .card-body {
+    height: 320px;
+    padding: 18px;
+    position: relative;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .o_school_dashboard {
+        padding: 16px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 24px;
+    }
+
+    .dashboard-card h2 {
+        font-size: 26px;
+    }
+
+    .chart-card .card-body {
+        height: 260px;
+    }
+}
+
+/* Scroll fix */
+.o_content {
+    overflow-y: auto !important;
+}
+
+.o_action_manager {
+    overflow: auto !important;
+}
+

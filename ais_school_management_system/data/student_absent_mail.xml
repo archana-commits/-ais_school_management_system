@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="email_template_student_absent_alert" model="mail.template">
+        <field name="name">Student Absent Alert</field>
+        <field name="model_id" ref="model_school_student_attendance_line"/>
+        <field name="subject">Absence Alert - {{ object.student_id.name }}</field>
+        <field name="email_from">{{ user.email_formatted }}</field>
+        <field name="email_to">{{ object.student_id.guardian_email }}</field>
+
+        <field name="body_html" type="html">
+            <div style="font-family: Arial, sans-serif; font-size: 14px;">
+                <p>Dear Parent/Guardian,</p>
+
+                <p>
+                    This is to inform you that
+                    <strong>
+                        <t t-out="object.student_id.name"/>
+                    </strong>
+                    was marked absent on
+                    <strong>
+                        <t t-out="object.attendance_id.date"/>
+                    </strong>
+                    .
+                </p>
+
+                <table style="border-collapse: collapse; width: 100%; margin-top: 10px;">
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                            <strong>Student</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                            <t t-out="object.student_id.name"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                            <strong>Class</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                            <t t-out="object.attendance_id.course_id.name or ''"/>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                            <strong>Batch</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                            <t t-out="object.attendance_id.batch_id.name or ''"/>
+                        </td>
+                    </tr>
+
+                    <tr t-if="object.attendance_id.subject_id">
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                            <strong>Subject</strong>
+                        </td>
+                        <td style="padding: 8px; border: 1px solid #ddd;">
+                            <t t-out="object.attendance_id.subject_id.name"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="margin-top: 15px;">
+                    Please contact the school administration if you need any clarification.
+                </p>
+
+                <p>
+                    Regards,
+                    <br/>
+                    <strong>
+                        <t t-out="user.company_id.name"/>
+                    </strong>
+                </p>
+            </div>
+        </field>
+    </record>
+
+</odoo>

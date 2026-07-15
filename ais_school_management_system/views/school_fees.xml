@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_school_fee" model="ir.actions.act_window">
+        <field name="name">Fees</field>
+        <field name="res_model">school.fee</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_school_fee_list" model="ir.ui.view">
+        <field name="name">school.fee.list</field>
+        <field name="model">school.fee</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="application_no"/>
+                <field name="applicant_name"/>
+                <field name="academic_year_id"/>
+                <field name="course_id"/>
+                <field name="amount"/>
+                <field name="paid_amount"/>
+                <field name="balance_amount"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_fee_form" model="ir.ui.view">
+        <field name="name">school.fee.form</field>
+        <field name="model">school.fee</field>
+        <field name="arch" type="xml">
+            <form string="School Fee">
+                <header>
+                    <button name="action_confirm_payment"
+                            type="object"
+                            string="Confirm Payment"
+                            class="btn-primary"
+                            invisible="state == 'paid' or state == 'cancelled'"/>
+
+                    <button name="action_cancel"
+                            type="object"
+                            string="Cancel"
+                            class="btn-secondary"
+                            invisible="state == 'cancelled'"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,partial,paid,cancelled"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="application_no"/>
+                            <field name="applicant_name"/>
+                            <field name="fee_date"/>
+                        </group>
+
+                        <group>
+                            <field name="academic_year_id"/>
+                            <field name="course_id"/>
+                            <field name="batch_id"/>
+                        </group>
+                    </group>
+
+                    <group string="Fee Details">
+                        <group>
+                            <field name="amount"/>
+                            <field name="due_date"/>
+                            <field name="payment_frequency"/>
+                            <field name="installment_no"/>
+                            <field name="paid_amount"/>
+                            <field name="balance_amount" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Fee Details-->
+
+    <record id="action_school_fee_structure" model="ir.actions.act_window">
+        <field name="name">Fee Structure</field>
+        <field name="res_model">school.fee.structure</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_school_fee_structure_list" model="ir.ui.view">
+        <field name="name">school.fee.structure.list</field>
+        <field name="model">school.fee.structure</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="academic_year_id"/>
+                <field name="course_id"/>
+                <field name="total_fee"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_school_fee_structure_form" model="ir.ui.view">
+        <field name="name">school.fee.structure.form</field>
+        <field name="model">school.fee.structure</field>
+
+        <field name="arch" type="xml">
+            <form string="Fee Structure">
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"
+                                   placeholder="Example: Class 1 Fee Structure"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Academic Details">
+                            <field name="academic_year_id"/>
+                            <field name="course_id"/>
+                        </group>
+
+                        <group string="Status">
+                            <field name="active"/>
+                            <field name="total_fee" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+
+                        <page string="Fee Details">
+
+                            <field name="line_ids" mode="list,form" readonly="0">
+                                <list editable="bottom" create="1" edit="1" delete="1">
+                                    <field name="fee_type"/>
+                                    <field name="amount"/>
+                                </list>
+
+                                <form string="Fee Line">
+                                    <sheet>
+                                        <group>
+                                            <field name="fee_type"/>
+                                            <field name="amount"/>
+                                        </group>
+                                    </sheet>
+                                </form>
+                            </field>
+
+                        </page>
+
+                    </notebook>
+
+                </sheet>
+
+            </form>
+        </field>
+    </record>
+
+</odoo>

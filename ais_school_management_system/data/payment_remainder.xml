@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="email_template_payment_due_reminder" model="mail.template">
+        <field name="name">Payment Due Reminder</field>
+        <field name="model_id" ref="model_school_student_payment_line"/>
+        <field name="subject">Payment Due Reminder</field>
+        <field name="email_from">{{ user.email_formatted }}</field>
+        <field name="email_to">{{ object.student_id.email }}</field>
+        <field name="body_html" type="html">
+            <p>Dear<t t-out="object.student_id.name"/>,
+            </p>
+
+            <p>Your payment due date has passed.</p>
+
+            <p>
+                Installment:
+                <b>
+                    <t t-out="object.name"/>
+                </b>
+                <br/>
+                Due Date:
+                <b>
+                    <t t-out="object.due_date"/>
+                </b>
+                <br/>
+                Amount:
+                <b>
+                    <t t-out="object.amount"/>
+                </b>
+            </p>
+
+            <p>Please complete the payment as soon as possible.</p>
+        </field>
+    </record>
+
+</odoo>

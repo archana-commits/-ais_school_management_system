@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_report_student_id_card" model="ir.actions.report">
+        <field name="name">Student ID Card</field>
+        <field name="model">school.student</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">ais_school_management_system.report_student_id_card_template</field>
+        <field name="report_file">ais_school_management_system.report_student_id_card_template</field>
+        <field name="binding_model_id" ref="model_school_student"/>
+        <field name="binding_type">report</field>
+        <field name="print_report_name">'Student ID Card - %s' % (object.name or '')</field>
+    </record>
+
+    <template id="report_student_id_card_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="student">
+                <t t-call="web.external_layout">
+
+                    <div style="
+                        width: 320px;
+                        margin: auto;
+                        border: 3px solid #000;
+                        border-radius: 15px;
+                        padding: 20px;
+                        background: #fdfdfd;
+                        font-family: Arial, sans-serif;
+                    ">
+
+                        <div style="text-align:center; margin-bottom:10px;">
+                            <div style="font-size:18px; font-weight:bold; color:#e63946;">
+                                STUDENT ID CARD
+                            </div>
+                        </div>
+
+                        <div style="text-align:center; margin:15px 0;">
+                            <img t-if="student.image_1920"
+                                 t-att-src="image_data_uri(student.image_1920)"
+                                 style="
+                                    width:110px;
+                                    height:110px;
+                                    border-radius:50%;
+                                    border:3px solid #1d3557;
+                                    object-fit:cover;
+                                 "/>
+                        </div>
+
+                        <div style="font-size:14px; line-height:24px; margin-top:15px; color:#222;">
+
+                            <div>
+                                <strong>Name :</strong>
+                                <span t-esc="student.name"/>
+                            </div>
+
+                            <div>
+                                <strong>Admission No :</strong>
+                                <span t-esc="student.admission_no"/>
+                            </div>
+
+                            <div>
+                                <strong>Roll No :</strong>
+                                <span t-esc="student.roll_no"/>
+                            </div>
+
+                            <div>
+                                <strong>Class :</strong>
+                                <span t-esc="student.course_id.name"/>
+                            </div>
+
+                            <div>
+                                <strong>Division :</strong>
+                                <span t-esc="student.batch_id.name"/>
+                            </div>
+
+                            <div>
+                                <strong>Gender :</strong>
+                                <span t-esc="dict(student._fields['gender'].selection).get(student.gender)"/>
+                            </div>
+
+                            <div>
+                                <strong>Phone :</strong>
+                                <span t-esc="student.phone"/>
+                            </div>
+
+                            <div style="word-wrap:break-word;">
+                                <strong>Email :</strong>
+                                <span t-esc="student.email"/>
+                            </div>
+
+                        </div>
+
+                        <div style="text-align:center; margin-top:20px; font-size:12px; color:#666;">
+                            Authorized Student
+                        </div>
+
+                    </div>
+
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
